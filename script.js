@@ -381,7 +381,7 @@ if (objectRecords && archiveAllLinks.length) {
   closeButton.className = 'records-close';
   closeButton.type = 'button';
   closeButton.setAttribute('aria-label', 'Close object records');
-  closeButton.textContent = '×';
+  closeButton.innerHTML = '<svg class="ui-icon ui-icon--close" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>';
 
   let lastTrigger = null;
   objectRecords.classList.add('is-inview');
@@ -512,7 +512,7 @@ window.addEventListener('scrollend', () => {
 window.addEventListener('resize', requestScrollUpdate, { passive: true });
 requestScrollUpdate();
 
-const trackedSections = document.querySelectorAll('#moray, #objects, #contact');
+const trackedSections = document.querySelectorAll('#colour, #objects, #contact');
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (!entry.isIntersecting) return;

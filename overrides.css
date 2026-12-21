@@ -1945,3 +1945,88 @@ html:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
   }
   .chapter-rail::before { left: 14px; }
 }
+
+/* ── UI audit pass (2026-12-22) ────────────────────────────────────── */
+
+/* One icon family: 16-unit grid, 1.5 stroke, square caps, inherits text colour. */
+.ui-icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  vertical-align: -.125em;
+  overflow: visible;
+  transition: transform .22s var(--ease-out, cubic-bezier(.16, 1, .3, 1));
+}
+.inquiry-submit .ui-icon { width: .62em; height: .62em; stroke-width: 1.1; align-self: start; }
+.archive-close .ui-icon, .records-close .ui-icon { width: 22px; height: 22px; stroke-width: 1.4; }
+/* Hover keeps the control still and lets the arrow lean toward where it goes. */
+a:hover .ui-icon--arrow-ne, button:hover .ui-icon--arrow-ne { transform: translate(2px, -2px); }
+a:hover .ui-icon--arrow-se, button:hover .ui-icon--arrow-se { transform: translate(2px, 2px); }
+a:hover .ui-icon--arrow-up { transform: translateY(-2px); }
+.archive-close:hover .ui-icon, .records-close:hover .ui-icon { transform: rotate(90deg); }
+.object-card::before {
+  content: "VIEW RECORD";
+  padding-right: 15px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23eef2f4' stroke-width='1.5' stroke-linecap='square'%3E%3Cpath d='M4.5 11.5 11.5 4.5M5.5 4.5h6v6'/%3E%3C/svg%3E") right center / 11px 11px no-repeat;
+}
+
+/* Hover + press feedback where controls had none. */
+.site-header .brand-mark, footer .brand-mark { transition: opacity .2s ease; }
+.site-header .brand-mark:hover, footer .brand-mark:hover { opacity: .78; }
+.chapter-rail a:hover { color: var(--chapter-blue, var(--blue)); }
+.swatch { transition: color .2s ease, transform .12s ease; }
+.swatch:hover { color: #f3f7fb; }
+.swatch:active, .inquiry-submit:active, .product-cta:active { transform: scale(.98); }
+.inquiry-submit { transition: background-color .2s ease, color .2s ease, transform .12s ease; }
+html body .outline-link { transition: padding-left .25s var(--ease-out, ease), background-color .25s ease; }
+footer .footer-nav a, footer .footer-contact a { transition: color .2s ease; text-underline-offset: 4px; }
+footer .footer-nav a:hover, footer .footer-contact a:hover { color: var(--blue); text-decoration: underline; text-decoration-thickness: 1px; }
+footer .footer-nav a:focus-visible, footer .footer-contact a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+
+/* Footer links and the consent box were 15–16px tall; give them real hit areas. */
+footer .footer-nav a, footer .footer-contact a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+@media (pointer: coarse) { footer .footer-nav a, footer .footer-contact a { min-height: 44px; } }
+.inquiry-consent { cursor: pointer; }
+.inquiry-consent input { width: 20px; height: 20px; flex: none; cursor: pointer; }
+
+/* Type floor: tracked uppercase labels never drop below 11px, links below 12px, Korean reading copy below 13px. */
+html body .site-header nav a, html body .site-header .shop-link,
+html body .archive-all-link, html body .outline-link, html body .archive-cta,
+html body footer .footer-nav a { font-size: 12px; }
+html body .hero-product figcaption, html body .hero-index span,
+html body .structure-media figcaption, html body .structure-index span, html body .structure-steps li,
+html body .anatomy-media figcaption, html body .anatomy-notes b,
+html body .motion-media figcaption, html body .motion-steps b, html body .material-image figcaption,
+html body .colour-kicker, html body .colour-product figcaption, html body .swatch,
+html body .archive-kicker, html body .object-card .card-caption, html body .object-card::before,
+html body .inquiry-heading p, html body .inquiry-form label > span, html body .inquiry-submit small,
+html body footer .footer-statement span, html body footer .footer-contact b, html body footer .footer-contact span, html body footer small,
+html body .structure-copy::before, html body .motion-heading::before, html body .statement::before,
+html body .research-board::before, html body .anatomy-board::before, html body .product-intro::before,
+html body .material::before, html body .colour::before, html body .objects::before,
+html body .object-details > h2::before, html body .manifesto::before { font-size: 11px; }
+html body .process-grid b { font-size: 12px; }
+@media (min-width: 768px) {
+  html body .anatomy-notes small { font-size: 13px; line-height: 1.6; }
+}
+@media (min-width: 1025px) {
+  html body .chapter-rail a { font-size: 11px; }
+}
+@media (max-width: 767px) {
+  html body .site-header .shop-link { font-size: 11px; letter-spacing: .06em; }
+}
+
+/* Contrast: accent and inactive states that fell below WCAG AA. */
+.process-heading h2 span { color: #4f6fbf; }
+.anatomy-notes b { color: #3f63ab; }
+.structure-steps li { color: rgba(217, 224, 229, .66); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-icon, .swatch, .inquiry-submit, html body .outline-link { transition: none; }
+  a:hover .ui-icon, button:hover .ui-icon { transform: none; }
+}
