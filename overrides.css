@@ -1872,3 +1872,76 @@ dialog {
   .swatch{min-height:46px;padding:0 4px;justify-content:center;border:1px solid rgba(231,238,248,.16);border-bottom-color:rgba(231,238,248,.16);font-size:9px;white-space:nowrap}
   .swatch.is-selected{border-color:var(--yellow);background:rgba(231,238,248,.06)}
 }
+
+/* ── Polish pass (2026-12) ─────────────────────────────────────────── */
+
+/* Korean copy wraps on word boundaries instead of splitting syllables. */
+html:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+
+/* Small caption on the light anatomy board meets 4.5:1 contrast. */
+.anatomy-media figcaption { color: #3f63ab; }
+
+/* Desktop motion caption sits inside the frame like the structure caption, instead of squeezing the film. */
+@media (min-width: 768px) {
+  .motion-media { position: relative; }
+  .motion-media figcaption {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    margin: 0;
+    color: #d9e0e5;
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: .12em;
+    white-space: nowrap;
+  }
+}
+
+/* Hero focal moment: the skeleton is printed in, layer by layer from the build plate up. */
+.js-enhanced:not(.is-loaded) .hero-product { opacity: 1; transform: translate3d(0, 0, 0) scale(.92); }
+@media (prefers-reduced-motion: no-preference) {
+  .js-enhanced .hero-product img { clip-path: inset(100% -12% -12% -12%); }
+  .js-enhanced .hero-product::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent 8%, rgba(153, 181, 255, .8) 30%, rgba(229, 240, 255, .95) 50%, rgba(153, 181, 255, .8) 70%, transparent 92%) top / 100% 1px no-repeat;
+  }
+  .hero-printing .hero-product img { animation: ossium-print-layers 1.2s steps(30, end) both; }
+  .hero-printing .hero-product::after { animation: ossium-print-head 1.2s steps(30, end) both; }
+  .hero-printed .hero-product img { clip-path: none; }
+}
+@keyframes ossium-print-layers {
+  from { clip-path: inset(100% -12% -12% -12%); }
+  to { clip-path: inset(-12% -12% -12% -12%); }
+}
+@keyframes ossium-print-head {
+  0% { opacity: 1; transform: translate3d(0, 100%, 0); }
+  94% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(0, 0, 0); }
+}
+
+/* One reveal layer per breakpoint: desktop uses the per-element .appear stagger, so whole sections no longer fade in a second time. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .js-enhanced main > section:not(.hero) > :not(.structure-sticky):not(.motion-sticky) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .js-enhanced main > section .appear { will-change: auto; }
+}
+
+/* The chapter rail appears over live content while scrolling; a quiet panel keeps it legible instead of blending into captions behind it. */
+@media (min-width: 768px) {
+  .chapter-rail {
+    mix-blend-mode: normal;
+    padding: 6px 14px 6px 10px;
+    margin-right: -10px;
+    background: rgba(5, 6, 8, .78);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .chapter-rail::before { left: 14px; }
+}

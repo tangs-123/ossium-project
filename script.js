@@ -610,3 +610,20 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     });
   });
 }
+
+// Hero focal moment: start the layer-print reveal once the hero image is decoded, so it never prints an empty frame.
+const heroImage = document.querySelector('.hero-product img');
+if (heroImage && !reducedMotionQuery.matches) {
+  const root = document.documentElement;
+  let started = false;
+  const startPrint = () => {
+    if (started) return;
+    started = true;
+    root.classList.add('hero-printing');
+    const finish = () => root.classList.replace('hero-printing', 'hero-printed');
+    heroImage.addEventListener('animationend', finish, { once: true });
+    window.setTimeout(finish, 1600);
+  };
+  (heroImage.decode ? heroImage.decode() : Promise.resolve()).then(startPrint, startPrint);
+  window.setTimeout(startPrint, 2500);
+}

@@ -21,6 +21,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
+        product: resolve(import.meta.dirname, 'product.html'),
         pay: resolve(import.meta.dirname, 'pay.html'),
       },
     },
